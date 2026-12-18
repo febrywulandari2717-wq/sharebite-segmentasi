@@ -1,0 +1,28 @@
+id,scope,source,destination,dst_host,port,expected,observed,attempts,policy_met,detail,reason
+T01,network,web,food,food-service,5001,allow,OPEN,OPEN OPEN OPEN,true,wget: server returned error: HTTP/1.1 404 NOT FOUND,Gateway meneruskan /food/ ke Food Service
+T02,network,web,request,request-service,5002,allow,OPEN,OPEN OPEN OPEN,true,wget: server returned error: HTTP/1.1 404 Not Found,Gateway meneruskan /request/ ke Request Service
+T03,network,web,donation,donation-service,8003,allow,OPEN,OPEN OPEN OPEN,true,terhubung,Gateway meneruskan /identity/ ke Donation/Identity Service
+T04,network,food,db-food,mysql,3306,allow,OPEN,OPEN OPEN OPEN,true,,Food memakai databasenya sendiri
+T05,network,request,db-request,mysql,3306,allow,OPEN,OPEN OPEN OPEN,true,,Request memakai databasenya sendiri
+T06,network,donation,db-donation,mysql,3306,allow,OPEN,OPEN OPEN OPEN,true,,Donation memakai databasenya sendiri
+T07,network,food,db-request,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T08,network,request,db-food,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T09,network,web,db-food,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,wget: error getting response: Connection reset by peer,Gateway tidak boleh mengakses database langsung
+T09b,network,web,db-request,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,wget: error getting response: Connection reset by peer,Gateway tidak boleh mengakses database langsung
+T09c,network,web,db-donation,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,wget: error getting response: Connection reset by peer,Gateway tidak boleh mengakses database langsung
+T13,network,food,db-donation,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T14,network,request,db-donation,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T15,network,donation,db-food,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T16,network,donation,db-request,mysql,3306,deny,OPEN,OPEN OPEN OPEN,false,,Layanan tidak boleh mengakses database layanan lain
+T17,network,request,food,food-service,5001,allow,OPEN,OPEN OPEN OPEN,true,,Request mereservasi stok di Food (X-Service-Key)
+T18,network,request,donation,donation-service,8003,allow,OPEN,OPEN OPEN OPEN,true,,Request mengirim notifikasi/audit ke Donation (X-Service-Key)
+T19,network,donation,request,request-service,5002,allow,OPEN,OPEN OPEN OPEN,true,,Donation mengirim callback status ke Request (X-Service-Key)
+T20,network,food,donation,donation-service,8003,allow,OPEN,OPEN OPEN OPEN,true,,Food mengirim audit log admin ke Donation (X-Service-Key)
+I01,info,food,request,request-service,5002,deny,OPEN,OPEN OPEN OPEN,false,,Tidak ada alur Food->Request; dijaga X-Service-Key/JWT di lapisan aplikasi
+I02,info,donation,food,food-service,5001,deny,OPEN,OPEN OPEN OPEN,false,,Tidak ada alur Donation->Food; dijaga X-Service-Key/JWT di lapisan aplikasi
+H5001,network,host(127.0.0.1),food-service (internal),127.0.0.1,5001,deny,OPEN,OPEN OPEN OPEN,false,,Port internal/database tidak boleh terbuka ke luar
+H5002,network,host(127.0.0.1),request-service (internal),127.0.0.1,5002,deny,OPEN,OPEN OPEN OPEN,false,,Port internal/database tidak boleh terbuka ke luar
+H8003,network,host(127.0.0.1),donation-service (internal),127.0.0.1,8003,deny,OPEN,OPEN OPEN OPEN,false,,Port internal/database tidak boleh terbuka ke luar
+H3307,network,host(127.0.0.1),database (dipublikasikan baseline),127.0.0.1,3307,deny,OPEN,OPEN OPEN OPEN,false,,Port internal/database tidak boleh terbuka ke luar
+H3306,network,host(127.0.0.1),database (port standar),127.0.0.1,3306,deny,CLOSED,CLOSED CLOSED CLOSED,true,,Port internal/database tidak boleh terbuka ke luar
+H8080,network,host(127.0.0.1),gateway,127.0.0.1,8080,allow,OPEN,OPEN OPEN OPEN,true,,Satu-satunya pintu masuk publik

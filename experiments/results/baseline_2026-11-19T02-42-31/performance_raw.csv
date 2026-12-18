@@ -1,0 +1,211 @@
+endpoint,iteration,status,ok,ms
+GET public foods (Food+DB Food),1,200,true,8.86
+GET public foods (Food+DB Food),2,200,true,8.12
+GET public foods (Food+DB Food),3,200,true,8.24
+GET public foods (Food+DB Food),4,200,true,8.47
+GET public foods (Food+DB Food),5,200,true,8.79
+GET public foods (Food+DB Food),6,200,true,8.35
+GET public foods (Food+DB Food),7,200,true,7.96
+GET public foods (Food+DB Food),8,200,true,7.81
+GET public foods (Food+DB Food),9,200,true,11.68
+GET public foods (Food+DB Food),10,200,true,8.51
+GET public foods (Food+DB Food),11,200,true,7.43
+GET public foods (Food+DB Food),12,200,true,8.12
+GET public foods (Food+DB Food),13,200,true,7.73
+GET public foods (Food+DB Food),14,200,true,8.97
+GET public foods (Food+DB Food),15,200,true,8.06
+GET public foods (Food+DB Food),16,200,true,8.24
+GET public foods (Food+DB Food),17,200,true,8.04
+GET public foods (Food+DB Food),18,200,true,8.8
+GET public foods (Food+DB Food),19,200,true,7.92
+GET public foods (Food+DB Food),20,200,true,8.03
+GET public foods (Food+DB Food),21,200,true,7.32
+GET public foods (Food+DB Food),22,200,true,7.86
+GET public foods (Food+DB Food),23,200,true,7.81
+GET public foods (Food+DB Food),24,200,true,9.55
+GET public foods (Food+DB Food),25,200,true,8.36
+GET public foods (Food+DB Food),26,200,true,7.81
+GET public foods (Food+DB Food),27,200,true,14.31
+GET public foods (Food+DB Food),28,200,true,9.51
+GET public foods (Food+DB Food),29,200,true,7.41
+GET public foods (Food+DB Food),30,200,true,8.09
+GET public categories (Food),1,200,true,6.24
+GET public categories (Food),2,200,true,6.47
+GET public categories (Food),3,200,true,5.42
+GET public categories (Food),4,200,true,5.55
+GET public categories (Food),5,200,true,5.72
+GET public categories (Food),6,200,true,6.31
+GET public categories (Food),7,200,true,5.66
+GET public categories (Food),8,200,true,5.54
+GET public categories (Food),9,200,true,6.2
+GET public categories (Food),10,200,true,5.57
+GET public categories (Food),11,200,true,5.43
+GET public categories (Food),12,200,true,5.49
+GET public categories (Food),13,200,true,5.74
+GET public categories (Food),14,200,true,5.92
+GET public categories (Food),15,200,true,5.97
+GET public categories (Food),16,200,true,5.88
+GET public categories (Food),17,200,true,6.26
+GET public categories (Food),18,200,true,5.54
+GET public categories (Food),19,200,true,5.73
+GET public categories (Food),20,200,true,5.82
+GET public categories (Food),21,200,true,5.82
+GET public categories (Food),22,200,true,5.74
+GET public categories (Food),23,200,true,5.93
+GET public categories (Food),24,200,true,6.05
+GET public categories (Food),25,200,true,6.03
+GET public categories (Food),26,200,true,5.7
+GET public categories (Food),27,200,true,5.94
+GET public categories (Food),28,200,true,6.13
+GET public categories (Food),29,200,true,5.62
+GET public categories (Food),30,200,true,5.24
+GET foods + JWT (Food),1,200,true,8.12
+GET foods + JWT (Food),2,200,true,8.98
+GET foods + JWT (Food),3,200,true,8.42
+GET foods + JWT (Food),4,200,true,8.11
+GET foods + JWT (Food),5,200,true,8.37
+GET foods + JWT (Food),6,200,true,8.3
+GET foods + JWT (Food),7,200,true,7.82
+GET foods + JWT (Food),8,200,true,8.65
+GET foods + JWT (Food),9,200,true,11.06
+GET foods + JWT (Food),10,200,true,9.02
+GET foods + JWT (Food),11,200,true,8.27
+GET foods + JWT (Food),12,200,true,8.44
+GET foods + JWT (Food),13,200,true,9.35
+GET foods + JWT (Food),14,200,true,8.49
+GET foods + JWT (Food),15,200,true,8.63
+GET foods + JWT (Food),16,200,true,7.98
+GET foods + JWT (Food),17,200,true,8.37
+GET foods + JWT (Food),18,200,true,8.65
+GET foods + JWT (Food),19,200,true,8.57
+GET foods + JWT (Food),20,200,true,8.24
+GET foods + JWT (Food),21,200,true,8.18
+GET foods + JWT (Food),22,200,true,8.37
+GET foods + JWT (Food),23,200,true,8.88
+GET foods + JWT (Food),24,200,true,8.55
+GET foods + JWT (Food),25,200,true,8.34
+GET foods + JWT (Food),26,200,true,8.86
+GET foods + JWT (Food),27,200,true,8.15
+GET foods + JWT (Food),28,200,true,8.72
+GET foods + JWT (Food),29,200,true,9.06
+GET foods + JWT (Food),30,200,true,7.8
+GET requests + JWT (Request+DB Request),1,200,true,6.14
+GET requests + JWT (Request+DB Request),2,200,true,7.21
+GET requests + JWT (Request+DB Request),3,200,true,5.87
+GET requests + JWT (Request+DB Request),4,200,true,8.07
+GET requests + JWT (Request+DB Request),5,200,true,6.77
+GET requests + JWT (Request+DB Request),6,200,true,6.27
+GET requests + JWT (Request+DB Request),7,200,true,6.98
+GET requests + JWT (Request+DB Request),8,200,true,6.96
+GET requests + JWT (Request+DB Request),9,200,true,8.14
+GET requests + JWT (Request+DB Request),10,200,true,7.72
+GET requests + JWT (Request+DB Request),11,200,true,8.54
+GET requests + JWT (Request+DB Request),12,200,true,10.9
+GET requests + JWT (Request+DB Request),13,200,true,7.84
+GET requests + JWT (Request+DB Request),14,200,true,6.43
+GET requests + JWT (Request+DB Request),15,200,true,6.53
+GET requests + JWT (Request+DB Request),16,200,true,5.8
+GET requests + JWT (Request+DB Request),17,200,true,5.67
+GET requests + JWT (Request+DB Request),18,200,true,6.25
+GET requests + JWT (Request+DB Request),19,200,true,6.97
+GET requests + JWT (Request+DB Request),20,200,true,5.88
+GET requests + JWT (Request+DB Request),21,200,true,6.11
+GET requests + JWT (Request+DB Request),22,200,true,9.03
+GET requests + JWT (Request+DB Request),23,200,true,6.22
+GET requests + JWT (Request+DB Request),24,200,true,6.13
+GET requests + JWT (Request+DB Request),25,200,true,5.35
+GET requests + JWT (Request+DB Request),26,200,true,5.56
+GET requests + JWT (Request+DB Request),27,200,true,6.62
+GET requests + JWT (Request+DB Request),28,200,true,6.09
+GET requests + JWT (Request+DB Request),29,200,true,5.25
+GET requests + JWT (Request+DB Request),30,200,true,5.81
+GET donations + JWT (Donation+DB Donation),1,200,true,17.62
+GET donations + JWT (Donation+DB Donation),2,200,true,16.95
+GET donations + JWT (Donation+DB Donation),3,200,true,16.43
+GET donations + JWT (Donation+DB Donation),4,200,true,16.5
+GET donations + JWT (Donation+DB Donation),5,200,true,16.11
+GET donations + JWT (Donation+DB Donation),6,200,true,16.03
+GET donations + JWT (Donation+DB Donation),7,200,true,16.41
+GET donations + JWT (Donation+DB Donation),8,200,true,16.58
+GET donations + JWT (Donation+DB Donation),9,200,true,20.55
+GET donations + JWT (Donation+DB Donation),10,200,true,17.25
+GET donations + JWT (Donation+DB Donation),11,200,true,17.3
+GET donations + JWT (Donation+DB Donation),12,200,true,15.6
+GET donations + JWT (Donation+DB Donation),13,200,true,16.66
+GET donations + JWT (Donation+DB Donation),14,200,true,16.1
+GET donations + JWT (Donation+DB Donation),15,200,true,16.61
+GET donations + JWT (Donation+DB Donation),16,200,true,16.51
+GET donations + JWT (Donation+DB Donation),17,200,true,18.25
+GET donations + JWT (Donation+DB Donation),18,200,true,21.05
+GET donations + JWT (Donation+DB Donation),19,200,true,18.38
+GET donations + JWT (Donation+DB Donation),20,200,true,17.1
+GET donations + JWT (Donation+DB Donation),21,200,true,16.57
+GET donations + JWT (Donation+DB Donation),22,200,true,17.22
+GET donations + JWT (Donation+DB Donation),23,200,true,17.12
+GET donations + JWT (Donation+DB Donation),24,200,true,17.64
+GET donations + JWT (Donation+DB Donation),25,200,true,17.35
+GET donations + JWT (Donation+DB Donation),26,200,true,17.51
+GET donations + JWT (Donation+DB Donation),27,200,true,17.67
+GET donations + JWT (Donation+DB Donation),28,200,true,17.72
+GET donations + JWT (Donation+DB Donation),29,200,true,19.28
+GET donations + JWT (Donation+DB Donation),30,200,true,16.66
+GET auth/me + JWT (Donation),1,200,true,19
+GET auth/me + JWT (Donation),2,200,true,18.32
+GET auth/me + JWT (Donation),3,200,true,17.37
+GET auth/me + JWT (Donation),4,200,true,16.94
+GET auth/me + JWT (Donation),5,200,true,16.81
+GET auth/me + JWT (Donation),6,200,true,16.35
+GET auth/me + JWT (Donation),7,200,true,16.15
+GET auth/me + JWT (Donation),8,200,true,15.69
+GET auth/me + JWT (Donation),9,200,true,16.06
+GET auth/me + JWT (Donation),10,200,true,17.47
+GET auth/me + JWT (Donation),11,200,true,16.58
+GET auth/me + JWT (Donation),12,200,true,16.08
+GET auth/me + JWT (Donation),13,200,true,16.17
+GET auth/me + JWT (Donation),14,200,true,22.67
+GET auth/me + JWT (Donation),15,200,true,16.32
+GET auth/me + JWT (Donation),16,200,true,15.7
+GET auth/me + JWT (Donation),17,200,true,15.87
+GET auth/me + JWT (Donation),18,200,true,15.44
+GET auth/me + JWT (Donation),19,200,true,15.79
+GET auth/me + JWT (Donation),20,200,true,15.34
+GET auth/me + JWT (Donation),21,200,true,15.32
+GET auth/me + JWT (Donation),22,200,true,16.26
+GET auth/me + JWT (Donation),23,200,true,15.35
+GET auth/me + JWT (Donation),24,200,true,16.49
+GET auth/me + JWT (Donation),25,200,true,15.26
+GET auth/me + JWT (Donation),26,200,true,15.16
+GET auth/me + JWT (Donation),27,200,true,15.77
+GET auth/me + JWT (Donation),28,200,true,15.22
+GET auth/me + JWT (Donation),29,200,true,15.4
+GET auth/me + JWT (Donation),30,200,true,15.94
+GET static index.html (gateway),1,200,true,2.53
+GET static index.html (gateway),2,200,true,2
+GET static index.html (gateway),3,200,true,2.54
+GET static index.html (gateway),4,200,true,2.55
+GET static index.html (gateway),5,200,true,2.37
+GET static index.html (gateway),6,200,true,2.59
+GET static index.html (gateway),7,200,true,2.2
+GET static index.html (gateway),8,200,true,2.09
+GET static index.html (gateway),9,200,true,2.02
+GET static index.html (gateway),10,200,true,2.52
+GET static index.html (gateway),11,200,true,2.56
+GET static index.html (gateway),12,200,true,2.56
+GET static index.html (gateway),13,200,true,2.22
+GET static index.html (gateway),14,200,true,3.65
+GET static index.html (gateway),15,200,true,2.35
+GET static index.html (gateway),16,200,true,2.08
+GET static index.html (gateway),17,200,true,2.31
+GET static index.html (gateway),18,200,true,2.26
+GET static index.html (gateway),19,200,true,1.84
+GET static index.html (gateway),20,200,true,2.13
+GET static index.html (gateway),21,200,true,2.07
+GET static index.html (gateway),22,200,true,2
+GET static index.html (gateway),23,200,true,2.01
+GET static index.html (gateway),24,200,true,2.29
+GET static index.html (gateway),25,200,true,2.02
+GET static index.html (gateway),26,200,true,2
+GET static index.html (gateway),27,200,true,1.93
+GET static index.html (gateway),28,200,true,2.24
+GET static index.html (gateway),29,200,true,2.08
+GET static index.html (gateway),30,200,true,1.93

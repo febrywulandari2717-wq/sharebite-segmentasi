@@ -1,0 +1,305 @@
+# ShareBite - Docker Compose (VERSI SEGMENTASI JARINGAN)
+#
+#   node scripts/init-env.js                 # membuat .env berisi rahasia acak (sekali saja)
+#   docker compose up -d --build             # lalu buka https://localhost:8443 (sertifikat self-signed)
+#
+# Topologi (lihat docs/penelitian/02-arsitektur-sebelum-sesudah.md):
+#
+#   Internet --443--> [web: Nginx gateway] --edge-->  (satu-satunya publikasi port ke host)
+#                          |
+#                          +--backend--> food-service (Flask) / request-service (Node) / donation-service (Laravel)
+#                                              |                       |                          |
+#                                        data_food               data_request              data_donation
+#                                              |                       |                          |
+#                                          db-food                db-request               db-donation
+#
+# Prinsip: default deny, least privilege, defense in depth.
+#  - HANYA `web` yang punya `ports:`. Layanan internal dan database tidak dipublikasikan ke host.
+#  - `backend` dan `data_*` bertipe internal: tidak ada rute keluar ke internet maupun dari host.
+#  - Setiap database berada di jaringan `data_*` miliknya sendiri; hanya satu layanan yang bergabung.
+#    Sehingga Food tidak dapat menjangkau DB Request/Donation (nama host pun tidak ter-resolve).
+#  - Docker Network mengatur keanggotaan jaringan, BUKAN firewall per sumber-tujuan (bukan Security Group).
+#    Pada VM cloud, lapisan Security Group/firewall host melengkapinya (docs/penelitian/04-deployment-cloud.md).
+name: sharebite
+
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+
+x-app-hardening: &app-hardening
+  <<: *hardening
+  cap_drop: [ALL]
+
+x-jwt-common: &jwt-common
+  JWT_ISSUER: sharebite-identity
+  JWT_AUDIENCE: sharebite-api
+
+networks:
+  edge:            # jalur masuk publik: hanya gateway
+    driver: bridge
+  backend:         # komunikasi antar-microservices + gateway -> microservices
+    driver: bridge
+    internal: true
+  data_food:       # Food Service <-> DB Food
+    driver: bridge
+    internal: true
+  data_request:    # Request Service <-> DB Request
+    driver: bridge
+    internal: true
+  data_donation:   # Donation Service (+ scheduler) <-> DB Donation
+    driver: bridge
+    internal: true
+
+volumes:
+  db_food_data:
+  db_request_data:
+  db_donation_data:
+  food_uploads:
+  jwt_private:     # hanya dipasang pada donation-service
+  jwt_public:      # dipasang read-only pada semua layanan penerima token
+  tls_certs:
+
+services:
+  # ---- membuat pasangan kunci JWT RS256 sekali saja; tanpa jaringan sama sekali ----
+  keygen:
+    image: node:20-alpine
+    command: ["node", "/scripts/generate-keys.js"]
+    environment:
+      KEYS_PRIVATE_DIR: /keys-private
+      KEYS_PUBLIC_DIR: /keys-public
+    volumes:
+      - ./scripts:/scripts:ro
+      - jwt_private:/keys-private
+      - jwt_public:/keys-public
+    network_mode: none
+    restart: "no"
+    <<: *hardening
+
+  # ---- tiga database terpisah, satu container & satu volume per layanan ----
+  # Aplikasi memakai akun layanan (bukan root). Password root hanya untuk administrasi lewat `docker compose exec`.
+  db-food:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_FOOD_ROOT_PASSWORD:?jalankan node scripts/init-env.js}"
+      MARIADB_DATABASE: sharebite_food
+      MARIADB_USER: sharebite_food
+      MARIADB_PASSWORD: "${FOOD_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+    volumes:
+      - db_food_data:/var/lib/mysql
+    networks: [data_food]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    <<: *hardening
+
+  db-request:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_REQUEST_ROOT_PASSWORD:?jalankan node scripts/init-env.js}"
+      MARIADB_DATABASE: sharebite_request
+      MARIADB_USER: sharebite_request
+      MARIADB_PASSWORD: "${REQUEST_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+    volumes:
+      - db_request_data:/var/lib/mysql
+    networks: [data_request]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    <<: *hardening
+
+  db-donation:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: "${DB_DONATION_ROOT_PASSWORD:?jalankan node scripts/init-env.js}"
+      MARIADB_DATABASE: sharebite_donation
+      MARIADB_USER: sharebite_donation
+      MARIADB_PASSWORD: "${DONATION_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+    volumes:
+      - db_donation_data:/var/lib/mysql
+    networks: [data_donation]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    <<: *hardening
+
+  # ---- Python / Flask ----
+  # Kunci layanan: autentikasi komunikasi internal antar-service.
+  # Setiap service hanya menerima kunci sesuai kebutuhan komunikasinya.
+  food-service:
+    build: ./services/food-service
+    restart: unless-stopped
+    environment:
+      <<: *jwt-common
+      APP_ENV: production
+      REQUEST_TO_FOOD_KEY: "${REQUEST_TO_FOOD_KEY:?jalankan node scripts/init-env.js}"
+      FOOD_TO_DONATION_KEY: "${FOOD_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      DB_HOST: db-food
+      DB_PORT: "3306"
+      DB_NAME: sharebite_food
+      DB_USER: sharebite_food
+      DB_PASSWORD: "${FOOD_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+      JWT_PUBLIC_KEY_PATH: /keys/jwt_public.pem
+      UPLOAD_DIR: /app/uploads
+      DONATION_SERVICE_URL: http://donation-service:8003
+    volumes:
+      - jwt_public:/keys:ro
+      - food_uploads:/app/uploads
+    networks: [backend, data_food]
+    depends_on:
+      db-food: { condition: service_healthy }
+      keygen: { condition: service_completed_successfully }
+    <<: *app-hardening
+
+  # ---- Node.js / Express ----
+  request-service:
+    build: ./services/request-service
+    restart: unless-stopped
+    environment:
+      <<: *jwt-common
+      PORT: "5002"
+      REQUEST_TO_FOOD_KEY: "${REQUEST_TO_FOOD_KEY:?jalankan node scripts/init-env.js}"
+      REQUEST_TO_DONATION_KEY: "${REQUEST_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      DONATION_TO_REQUEST_KEY: "${DONATION_TO_REQUEST_KEY:?jalankan node scripts/init-env.js}"
+      DB_HOST: db-request
+      DB_PORT: "3306"
+      DB_NAME: sharebite_request
+      DB_USER: sharebite_request
+      DB_PASSWORD: "${REQUEST_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+      JWT_PUBLIC_KEY_PATH: /keys/jwt_public.pem
+      FOOD_SERVICE_URL: http://food-service:5001
+      DONATION_SERVICE_URL: http://donation-service:8003
+      HTTP_TIMEOUT_MS: "5000"
+      HTTP_RETRIES: "1"
+    volumes:
+      - jwt_public:/keys:ro
+    networks: [backend, data_request]
+    # service_started (bukan healthy): Request Service tidak boleh gagal start hanya karena Food sedang gangguan.
+    depends_on:
+      db-request: { condition: service_healthy }
+      keygen: { condition: service_completed_successfully }
+      food-service: { condition: service_started }
+    <<: *app-hardening
+
+  # ---- PHP / Laravel (identity, donasi, notifikasi, moderasi) ----
+  # Memegang kunci privat JWT dan kunci autentikasi komunikasi internal.
+  donation-service:
+    build: ./services/donation-service
+    restart: unless-stopped
+    environment: &laravel-env
+      <<: *jwt-common
+      APP_NAME: ShareBite
+      APP_ENV: production
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_KEY: "${APP_KEY:?jalankan node scripts/init-env.js}"
+      APP_URL: ${PUBLIC_URL:-https://localhost:8443}
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: db-donation
+      DB_PORT: "3306"
+      DB_DATABASE: sharebite_donation
+      DB_USERNAME: sharebite_donation
+      DB_PASSWORD: "${DONATION_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+      DB_TIMEZONE: "+00:00"
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      JWT_PRIVATE_KEY_PATH: /keys-private/jwt_private.pem
+      JWT_PUBLIC_KEY_PATH: /keys-public/jwt_public.pem
+      JWT_ACCESS_TTL: "900"
+      JWT_REFRESH_TTL: "604800"
+      REQUEST_TO_DONATION_KEY: "${REQUEST_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      FOOD_TO_DONATION_KEY: "${FOOD_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      DONATION_TO_REQUEST_KEY: "${DONATION_TO_REQUEST_KEY:?jalankan node scripts/init-env.js}"
+      REQUEST_SERVICE_URL: http://request-service:5002
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@sharebite.local}
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?jalankan node scripts/init-env.js}"
+      RUN_MIGRATIONS: "true"
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-10}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      DEMO_DONOR_PASSWORD: "${DEMO_DONOR_PASSWORD:-}"
+      DEMO_RECIPIENT_PASSWORD: "${DEMO_RECIPIENT_PASSWORD:-}"
+    volumes:
+      - jwt_private:/keys-private:ro
+      - jwt_public:/keys-public:ro
+    networks: [backend, data_donation]
+    depends_on:
+      db-donation: { condition: service_healthy }
+      keygen: { condition: service_completed_successfully }
+    <<: *app-hardening
+
+  # ---- Laravel Scheduler: menjalankan tugas terjadwal ----
+  donation-scheduler:
+    build: ./services/donation-service
+    restart: unless-stopped
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      disable: true
+    environment:
+      <<: *jwt-common
+      APP_NAME: ShareBite
+      APP_ENV: production
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_KEY: "${APP_KEY:?jalankan node scripts/init-env.js}"
+      APP_URL: ${PUBLIC_URL:-https://localhost:8443}
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: mysql
+      DB_HOST: db-donation
+      DB_PORT: "3306"
+      DB_DATABASE: sharebite_donation
+      DB_USERNAME: sharebite_donation
+      DB_PASSWORD: "${DONATION_DB_PASSWORD:?jalankan node scripts/init-env.js}"
+      DB_TIMEZONE: "+00:00"
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+      JWT_PRIVATE_KEY_PATH: /keys-private/jwt_private.pem
+      JWT_PUBLIC_KEY_PATH: /keys-public/jwt_public.pem
+      JWT_ACCESS_TTL: "900"
+      JWT_REFRESH_TTL: "604800"
+      REQUEST_TO_DONATION_KEY: "${REQUEST_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      FOOD_TO_DONATION_KEY: "${FOOD_TO_DONATION_KEY:?jalankan node scripts/init-env.js}"
+      DONATION_TO_REQUEST_KEY: "${DONATION_TO_REQUEST_KEY:?jalankan node scripts/init-env.js}"
+      REQUEST_SERVICE_URL: http://request-service:5002
+      RUN_MIGRATIONS: "false"
+      SEED_DEMO: "false"
+    volumes:
+      - jwt_private:/keys-private:ro
+      - jwt_public:/keys-public:ro
+    networks: [backend, data_donation]
+    depends_on:
+      db-donation: { condition: service_healthy }
+      keygen: { condition: service_completed_successfully }
+      request-service: { condition: service_started }
+    <<: *app-hardening
+
+  # ---- website statis + gateway nginx (SATU-SATUNYA pintu masuk publik) ----
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      TLS_CN: ${TLS_CN:-localhost}
+      PUBLIC_HTTPS_PORT: ${WEB_HTTPS_PORT:-8443}
+    volumes:
+      - tls_certs:/etc/nginx/certs
+    networks: [edge, backend]
+    depends_on:
+      food-service: { condition: service_healthy }
+      request-service: { condition: service_healthy }
+      donation-service: { condition: service_healthy }
+    ports:
+      - "${WEB_HTTP_PORT:-8080}:80"
+      - "${WEB_HTTPS_PORT:-8443}:443"
+    <<: *hardening

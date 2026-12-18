@@ -1,0 +1,91 @@
+# Gateway + website statis ShareBite (versi segmentasi jaringan).
+# File ini adalah TEMPLATE: image nginx menjalankan envsubst saat start (hanya variabel lingkungan yang
+# terdefinisi, mis. PUBLIC_HTTPS_PORT; variabel nginx seperti $host tidak disentuh).
+#
+#   :80   -> hanya /health dan redirect 301 ke HTTPS
+#   :443  -> TLS; /            website statis
+#                /food/       -> food-service:5001      (jaringan backend)
+#                /request/    -> request-service:5002   (jaringan backend)
+#                /identity/   -> donation-service:8003  (jaringan backend)
+#   Endpoint internal antar-service (/internal/...) TIDAK diteruskan ke publik.
+#
+# Resolver Docker (127.0.0.11) + proxy_pass berbasis variabel: nginx me-resolve nama layanan saat request,
+# bukan hanya saat start. Dampaknya (penting untuk ketahanan layanan):
+#   - gateway tetap bisa start walau salah satu layanan sedang mati;
+#   - bila container layanan dibuat ulang (IP berubah), gateway menemukan IP barunya tanpa reload.
+resolver 127.0.0.11 valid=5s ipv6=off;
+
+server {
+    listen 80;
+    server_name _;
+    server_tokens off;
+
+    location = /health { default_type text/plain; return 200 "ok\n"; }
+    location / { return 301 https://$host:${PUBLIC_HTTPS_PORT}$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+    client_max_body_size 3m;
+    server_tokens off;
+
+    ssl_certificate     /etc/nginx/certs/tls.crt;
+    ssl_certificate_key /etc/nginx/certs/tls.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1h;
+    ssl_session_tickets off;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    add_header Strict-Transport-Security "max-age=86400" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    # Kegagalan yang dibuat nginx sendiri (layanan mati / timeout) -> JSON seragam, bukan halaman HTML mentah.
+    # Respons 5xx yang dibuat layanan itu sendiri tetap diteruskan apa adanya.
+    error_page 502 503 504 = @upstream_unavailable;
+    location @upstream_unavailable {
+        default_type application/json;
+        add_header Retry-After 5 always;
+        return 503 '{"error":{"code":"UPSTREAM_UNAVAILABLE","message":"Layanan sementara tidak tersedia. Silakan coba lagi sebentar."}}';
+    }
+
+    location = /health { default_type text/plain; return 200 "ok\n"; }
+
+    # --- endpoint internal: tidak pernah lewat gateway publik (defense in depth; X-Service-Key tetap diperiksa layanan) ---
+    location ^~ /food/internal/            { return 403; }
+    location ^~ /request/internal/         { return 403; }
+    location ^~ /identity/api/v1/internal/ { return 403; }
+
+    # --- API ---
+    location ^~ /food/ {
+        set $food_upstream http://food-service:5001;
+        rewrite ^/food/(.*)$ /$1 break;
+        proxy_pass $food_upstream;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+    location ^~ /request/ {
+        set $request_upstream http://request-service:5002;
+        rewrite ^/request/(.*)$ /$1 break;
+        proxy_pass $request_upstream;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+    location ^~ /identity/ {
+        set $identity_upstream http://donation-service:8003;
+        rewrite ^/identity/(.*)$ /$1 break;
+        proxy_pass $identity_upstream;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    # --- website statis ---
+    location ~ /\. { deny all; }
+    location ~* \.(css|js|svg|png|jpg|jpeg|webp|ico)$ { expires 5m; try_files $uri =404; }
+    location / { try_files $uri $uri/ =404; }
+}

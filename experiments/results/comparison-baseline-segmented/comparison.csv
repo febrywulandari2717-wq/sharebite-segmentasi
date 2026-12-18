@@ -1,0 +1,15 @@
+metric,unit,before,after,change,note
+Authorized access success rate,%,100,100,0,11/11 → 12/12
+Unauthorized access blocking rate,%,7.1,100,92.9,1/14 → 14/14
+Unauthorized access berhasil (pelanggaran),jumlah,13,0,-13,sebelum: T07 T08 T09 T09b T09c T13 T14 T15 T16 H5001 H5002 H8003 H3307; sesudah: -
+Port internal/database terbuka ke host,jumlah,8,0,-8,
+Total port terpublikasi,jumlah,10,4,-6,
+Jumlah jaringan Docker,jumlah,1,5,4,
+Kepatuhan uji akses database (kredensial layanan),%,100,100,0,
+Kepatuhan uji 401/403 lewat gateway,%,100,100,0,
+Response time rata-rata (rata-rata semua endpoint),ms,9.25,10.29,1.04,sesudah memakai HTTPS (TLS) di gateway; baseline HTTP
+Rata-rata fitur terdampak per kegagalan satu container,fitur,3.2,2.29,-0.91,
+Ketersediaan layanan rata-rata saat gangguan,%,46.68,61.91,15.23,
+Waktu pemulihan rata-rata,detik,2.4,2.5,0.1,
+Semua skenario pulih dalam batas waktu,bool,true,true,,
+Persistensi data setelah container DB dibuat ulang,%,100,100,0,

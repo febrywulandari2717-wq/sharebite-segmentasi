@@ -1,0 +1,8 @@
+endpoint,n,mean_ms,sd_ms,median_ms,p95_ms,min_ms,max_ms,errors
+GET public foods (Food+DB Food),30,8.64,0.79,8.42,10.57,7.68,11.27,0
+GET public categories (Food),30,5.84,0.48,5.75,7.13,5.14,7.15,0
+GET foods + JWT (Food),30,8.79,0.39,8.78,9.5,7.97,9.62,0
+GET requests + JWT (Request+DB Request),30,6.36,1.73,5.74,11.73,5.17,13.09,0
+GET donations + JWT (Donation+DB Donation),30,17.04,0.8,16.89,18.51,15.96,19.95,0
+GET auth/me + JWT (Donation),30,15.73,1.62,15.22,19.91,14.41,22.32,0
+GET static index.html (gateway),30,2.22,0.5,2.08,3.23,1.7,3.92,0

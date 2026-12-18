@@ -1,0 +1,23 @@
+{
+  "label": "baseline-resilience-web-retry",
+  "profile": "baseline",
+  "started": "2026-11-19T03:12:14.935Z",
+  "gateway": "http://localhost:8080",
+  "compose_file": "docker-compose.baseline.yml",
+  "options": {
+    "n": 30,
+    "repeat": 3,
+    "probes": 5,
+    "mode": "stop",
+    "hostTarget": "127.0.0.1"
+  },
+  "environment": {
+    "node": "v24.14.1",
+    "os": "win32 10.0.26300 x64",
+    "cpus": 16,
+    "memory_gb": 17,
+    "docker": "29.8.0",
+    "compose": "5.5.1"
+  },
+  "note": "Pengujian host berasal dari komputer yang menjalankan Docker (bukan komputer luar sungguhan). Untuk komputer luar, jalankan dari mesin lain dengan --host-target <IP-VM>."
+}

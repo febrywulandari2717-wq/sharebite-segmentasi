@@ -1,0 +1,9 @@
+service,container,networks,network_count
+web,sharebite-web-1,sharebite_backend sharebite_edge,2
+donation-scheduler,sharebite-donation-scheduler-1,sharebite_backend sharebite_data_donation,2
+request-service,sharebite-request-service-1,sharebite_backend sharebite_data_request,2
+donation-service,sharebite-donation-service-1,sharebite_backend sharebite_data_donation,2
+food-service,sharebite-food-service-1,sharebite_backend sharebite_data_food,2
+db-donation,sharebite-db-donation-1,sharebite_data_donation,1
+db-request,sharebite-db-request-1,sharebite_data_request,1
+db-food,sharebite-db-food-1,sharebite_data_food,1

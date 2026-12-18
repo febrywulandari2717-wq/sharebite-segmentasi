@@ -1,0 +1,10 @@
+{
+  "resilience": {
+    "scenarios": 1,
+    "mean_failure_impact_features": 6,
+    "mean_availability_pct": 0,
+    "mean_recovery_time_s": 1.28,
+    "all_recovered": true,
+    "login_survives_in": []
+  }
+}

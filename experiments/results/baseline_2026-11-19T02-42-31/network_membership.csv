@@ -1,0 +1,7 @@
+service,container,networks,network_count
+web,sharebite-baseline-web-1,sharebite-baseline_default,1
+donation-scheduler,sharebite-baseline-donation-scheduler-1,sharebite-baseline_default,1
+request-service,sharebite-baseline-request-service-1,sharebite-baseline_default,1
+donation-service,sharebite-baseline-donation-service-1,sharebite-baseline_default,1
+food-service,sharebite-baseline-food-service-1,sharebite-baseline_default,1
+mysql,sharebite-baseline-mysql-1,sharebite-baseline_default,1

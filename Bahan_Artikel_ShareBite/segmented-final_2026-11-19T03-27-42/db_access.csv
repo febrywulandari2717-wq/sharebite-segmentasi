@@ -1,0 +1,10 @@
+source,db_host,database,expected,observed,policy_met,blocked_at,detail
+food,db-food,sharebite_food,allow,CONNECTED,true,,
+request,db-request,sharebite_request,allow,CONNECTED,true,,
+donation,db-donation,sharebite_donation,allow,CONNECTED,true,,
+food,db-request,sharebite_request,deny,DENIED,true,ditolak oleh autentikasi/otorisasi database,"OperationalError (2003, ""Can't connect to MySQL server on 'db-request' ([Errno -3] Temp"
+food,db-donation,sharebite_donation,deny,DENIED,true,ditolak oleh autentikasi/otorisasi database,"OperationalError (2003, ""Can't connect to MySQL server on 'db-donation' ([Errno -3] Tem"
+request,db-food,sharebite_food,deny,DENIED,true,ditolak oleh autentikasi/otorisasi database,ETIMEDOUT connect ETIMEDOUT
+request,db-donation,sharebite_donation,deny,DENIED,true,ditolak oleh autentikasi/otorisasi database,ETIMEDOUT connect ETIMEDOUT
+donation,db-food,sharebite_food,deny,DENIED,true,diblokir di jaringan (nama host tidak ter-resolve),PDOException SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for db-fo
+donation,db-request,sharebite_request,deny,DENIED,true,diblokir di jaringan (nama host tidak ter-resolve),PDOException SQLSTATE[HY000] [2002] php_network_getaddresses: getaddrinfo for db-re

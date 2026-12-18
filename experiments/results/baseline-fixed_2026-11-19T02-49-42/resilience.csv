@@ -1,0 +1,6 @@
+scenario,mode,features_total,failure_impact_features,failed_features,still_working_features,login_during_outage,expected_failed_features,matches_dependency_map,service_availability_pct,recovery_time_all_features_s,recovered_within_timeout,auto_recovered_by_restart_policy,container_healthy_after_s,per_feature_recovery_s,outage_statuses,stop_command_s,rate_limited_invalid
+food-service,stop,6,2,food_catalog_public food_list_jwt,website_static login requests_list_jwt donations_list_jwt,BERFUNGSI,food_catalog_public food_list_jwt,true,66.7,3.35,true,,4.35,website_static=1.9 login=1.9 requests_list_jwt=1.9 donations_list_jwt=1.9 food_catalog_public=3.3 food_list_jwt=3.3,website_static:200 login:200 food_catalog_public:timeout/502 food_list_jwt:timeout/502 requests_list_jwt:200 donations_list_jwt:200,1.28,false
+request-service,,,,,,,,,,,,,,,,,
+donation-service,,,,,,,,,,,,,,,,,
+"database(mysql, semua layanan)",,,,,,,,,,,,,,,,,
+web (gateway),,,,,,,,,,,,,,,,,

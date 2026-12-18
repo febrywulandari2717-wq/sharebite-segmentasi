@@ -1,0 +1,11 @@
+service,container,host_port,container_port,kind
+web,sharebite-baseline-web-1,8080,80,gateway
+web,sharebite-baseline-web-1,8080,80,gateway
+request-service,sharebite-baseline-request-service-1,5002,5002,service-internal
+request-service,sharebite-baseline-request-service-1,5002,5002,service-internal
+donation-service,sharebite-baseline-donation-service-1,8003,8003,service-internal
+donation-service,sharebite-baseline-donation-service-1,8003,8003,service-internal
+food-service,sharebite-baseline-food-service-1,5001,5001,service-internal
+food-service,sharebite-baseline-food-service-1,5001,5001,service-internal
+mysql,sharebite-baseline-mysql-1,3307,3306,database
+mysql,sharebite-baseline-mysql-1,3307,3306,database

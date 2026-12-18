@@ -1,0 +1,13 @@
+{
+  "resilience": {
+    "scenarios": 5,
+    "mean_failure_impact_features": 3.2,
+    "mean_availability_pct": 46.7,
+    "mean_recovery_time_s": 2.4,
+    "all_recovered": true,
+    "login_survives_in": [
+      "food-service",
+      "request-service"
+    ]
+  }
+}

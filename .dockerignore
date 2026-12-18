@@ -1,0 +1,11 @@
+# Konteks build root hanya dipakai image web; service memakai konteks foldernya sendiri.
+.git
+services
+frontend/mobile
+keys
+tests
+docs
+*.sql
+*.bat
+**/node_modules
+**/.env

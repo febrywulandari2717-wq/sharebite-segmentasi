@@ -1,0 +1,48 @@
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+*.log
+
+# Database backups
+backups/
+*.sql
+
+# Local certificates and private keys
+*.crt
+*.key
+*.pem
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Database backups
+backups/
+*.sql
+
+# Certificates and private keys
+*.crt
+*.key
+*.pem
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated files
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+*.log
+
+# Local snapshots and duplicate archives
+backup-service-auth-20261119_105829/
+Bahan_Artikel_ShareBite.zip
+experiments/run.js.backup

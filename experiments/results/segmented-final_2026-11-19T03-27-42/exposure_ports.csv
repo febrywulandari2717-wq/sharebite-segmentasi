@@ -1,0 +1,5 @@
+service,container,host_port,container_port,kind
+web,sharebite-web-1,8080,80,gateway
+web,sharebite-web-1,8080,80,gateway
+web,sharebite-web-1,8443,443,gateway
+web,sharebite-web-1,8443,443,gateway

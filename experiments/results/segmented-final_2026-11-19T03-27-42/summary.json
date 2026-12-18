@@ -1,0 +1,70 @@
+{
+  "exposure": {
+    "published_ports_total": 4,
+    "published_internal_ports": 0,
+    "published_internal_list": [],
+    "docker_networks": 5,
+    "docker_network_names": [
+      "sharebite_backend",
+      "sharebite_data_donation",
+      "sharebite_data_food",
+      "sharebite_data_request",
+      "sharebite_edge"
+    ],
+    "containers_with_multiple_networks": [
+      "web",
+      "donation-scheduler",
+      "request-service",
+      "donation-service",
+      "food-service"
+    ]
+  },
+  "reachability": {
+    "authorized_total": 12,
+    "authorized_success": 12,
+    "authorized_access_success_rate_pct": 100,
+    "unauthorized_total": 14,
+    "unauthorized_blocked": 14,
+    "unauthorized_access_blocking_rate_pct": 100,
+    "unauthorized_succeeded_violations": [],
+    "info_rows_not_counted": [
+      "I01:OPEN",
+      "I02:OPEN"
+    ],
+    "errors": []
+  },
+  "dbaccess": {
+    "cases": 9,
+    "policy_met": 9,
+    "errors": 0
+  },
+  "appaccess": {
+    "cases": 10,
+    "policy_met": 10,
+    "rate_pct": 100
+  },
+  "performance": {
+    "base": "https://localhost:8443",
+    "n": 30,
+    "mean_of_means_ms": 10.29,
+    "tls": true
+  },
+  "persistence": {
+    "checks": 3,
+    "data_persisted": 3,
+    "persistence_rate_pct": 100
+  },
+  "resilience": {
+    "scenarios": 7,
+    "mean_failure_impact_features": 2.29,
+    "mean_availability_pct": 61.9,
+    "mean_recovery_time_s": 2.5,
+    "all_recovered": true,
+    "login_survives_in": [
+      "food-service",
+      "request-service",
+      "db-food",
+      "db-request"
+    ]
+  }
+}

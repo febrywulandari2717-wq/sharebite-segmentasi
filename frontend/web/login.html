@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ShareBite — platform berbagi makanan berlebih yang masih layak dikonsumsi.">
+<title>Masuk · ShareBite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body data-layout="public" data-title="Masuk">
+<div id="view">
+
+<div style="max-width:440px;margin:1rem auto"><div class="card pad" style="padding:2rem"><h1 style="font-size:2rem">Selamat datang kembali</h1><p class="muted">Masuk untuk melanjutkan.</p><div id="alert" role="alert"></div>
+<form id="f" novalidate><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" class="input" required autocomplete="username"></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" class="input" required autocomplete="current-password"></div>
+<button class="btn btn-primary btn-block" type="submit">Masuk</button></form>
+<p class="center" style="margin:1rem 0 0">Belum punya akun? <a href="register.html">Daftar</a></p></div></div>
+</div>
+<script src="js/config.js"></script><script src="js/api.js"></script><script src="js/ui.js"></script><script src="js/shell.js"></script>
+<script>if(!window.__sbHalt)document.write('<script src="js/pages/auth.js"><\/script>')</script>
+</body>
+</html>

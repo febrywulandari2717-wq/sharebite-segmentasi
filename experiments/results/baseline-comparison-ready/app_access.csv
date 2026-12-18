@@ -1,0 +1,11 @@
+id,description,expected_status,observed_status,policy_met,note
+A01,Food tanpa token,401,401,true,
+A02,Request tanpa token,401,401,true,
+A03,Identity /auth/me tanpa token,401,401,true,
+A04,Token palsu (signature salah),401,401,true,
+A05,Penerima membuat makanan (role salah),403,403,true,
+A06,Donor membuka daftar pengguna admin,403,403,true,
+A07,Endpoint internal Food lewat gateway publik,401|403|404,401,true,
+A08,Endpoint internal Request lewat gateway publik,401|403|404,401,true,
+A09,Endpoint internal Donation lewat gateway publik,401|403|404,401,true,
+A10,Endpoint internal dengan X-Service-Key palsu,401|403|404,401,true,

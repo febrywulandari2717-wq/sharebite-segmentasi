@@ -1,0 +1,73 @@
+{
+  "exposure": {
+    "published_ports_total": 10,
+    "published_internal_ports": 8,
+    "published_internal_list": [
+      "donation-service:8003->8003",
+      "donation-service:8003->8003",
+      "mysql:3307->3306",
+      "mysql:3307->3306",
+      "request-service:5002->5002",
+      "request-service:5002->5002",
+      "food-service:5001->5001",
+      "food-service:5001->5001"
+    ],
+    "docker_networks": 1,
+    "docker_network_names": [
+      "sharebite-baseline_default"
+    ],
+    "containers_with_multiple_networks": []
+  },
+  "reachability": {
+    "authorized_total": 11,
+    "authorized_success": 11,
+    "authorized_access_success_rate_pct": 100,
+    "unauthorized_total": 14,
+    "unauthorized_blocked": 1,
+    "unauthorized_access_blocking_rate_pct": 7.1,
+    "unauthorized_succeeded_violations": [
+      "T07",
+      "T08",
+      "T09",
+      "T09b",
+      "T09c",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "H5001",
+      "H5002",
+      "H8003",
+      "H3307"
+    ],
+    "info_rows_not_counted": [
+      "I01:OPEN",
+      "I02:OPEN"
+    ],
+    "errors": []
+  },
+  "dbaccess": {
+    "cases": 9,
+    "policy_met": 9,
+    "errors": 0
+  },
+  "appaccess": {
+    "cases": 10,
+    "policy_met": 10,
+    "rate_pct": 100
+  },
+  "performance": {
+    "base": "http://localhost:8080",
+    "n": 30,
+    "mean_of_means_ms": 9.25,
+    "tls": false
+  },
+  "persistence": {
+    "checks": 3,
+    "data_persisted": 3,
+    "persistence_rate_pct": 100
+  },
+  "resilience": {
+    "error": "docker compose -f docker-compose.baseline.yml start web -> 1: Container sharebite-baseline-keygen-1 Starting \n Container sharebite-baseline-keygen-1 Started \n Container sharebite-baseline-mysql-1 Waiting \n Container sharebite-baseline-keygen-1 Waiting \n Container sharebite-baseline-mysql-1 Waiting \n Container sharebite-baseline-keygen-1 Waiting \n Container sha"
+  }
+}
